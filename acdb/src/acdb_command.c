@@ -5348,7 +5348,7 @@ int32_t AcdbGetSubgraphCalibration(AcdbAudioCalContextInfo *info,
                 return status;
             }
 
-            if (proc_domain_id != info->proc_id)
+            if (proc_domain_id != ACDB_HW_ACCEL_PROC_ID(info->proc_id))
             {
                 //go to next parameter
                 cur_dot_offset += sizeof(uint32_t);
@@ -6818,7 +6818,7 @@ int32_t GetVcpmModuleParamPair(
             //return status;
         }
 
-        if ((proc_domain_id != vcpm_info->proc_id) && AR_SUCCEEDED(status))
+        if ((proc_domain_id != ACDB_HW_ACCEL_PROC_ID(vcpm_info->proc_id)) && AR_SUCCEEDED(status))
         {
             //go to next parameter
             *should_skip_param = TRUE;
@@ -7231,6 +7231,13 @@ int32_t GetVcpmOffloadedData(
     uint32_t offset_list_index = 0;
     datapool_offset_list.count = vcpm_info->offloaded_param_info_list.length;
     datapool_offset_list.list = (uint32_t*)ACDB_MALLOC(AcdbCalDefDataPoolPair, datapool_offset_list.count);
+
+    if (datapool_offset_list.list == NULL)
+    {
+        ACDB_ERR("Error[%d]: Failed allocate memory", AR_EFAILED);
+        goto end;
+    }
+
     ar_mem_set(datapool_offset_list.list, 0, sizeof(AcdbCalDefDataPoolPair) * datapool_offset_list.count);
 
     vcpm_info->ignore_iid_list_update = TRUE;
