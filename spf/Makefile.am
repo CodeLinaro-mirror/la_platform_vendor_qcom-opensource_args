@@ -50,6 +50,7 @@ spf_sources = ./api/apm/apm_api.h \
                 ./api/modules/audio_hw_clk_api.h \
                 ./api/modules/audio_hw_dma_api.h \
                 ./api/modules/audio_hw_lpm_api.h \
+                ./api/modules/audio_if_api.h \
                 ./api/modules/celt_enc_api.h \
                 ./api/modules/codec_dma_api.h \
                 ./api/modules/codec_metadata_api.h \
@@ -138,7 +139,9 @@ spf_sources = ./api/apm/apm_api.h \
                 ./api/modules/us_tone_renderer_api.h \
                 ./api/modules/mma_api.h \
                 ./api/modules/sound_dose_api.h \
-                ./api/modules/sdz_api.h
+                ./api/modules/sdz_api.h \
+                ./api/modules/miqster_api.h \
+                ./api/modules/rx_haptics_shmem_api.h
 
 asps_sources =  ./api/asps/asps_ads_usecase_api.h \
                 ./api/asps/asps_upd_usecase_api.h \
@@ -153,7 +156,6 @@ spf_include_HEADERS = $(spf_sources)
 asps_includedir = $(includedir)/spf/asps
 asps_include_HEADERS = $(asps_sources)
 
-#LIBRARY for LE apps
 lib_LTLIBRARIES = libar-spfhdrs.la
 libar_spfhdrs_la_CC = @CC@
 libar_spfhdrs_la_SOURCES = $(spf_sources) $(asps_sources)
