@@ -17,6 +17,8 @@ LOCAL_SHARED_LIBRARIES := \
     liblx-osal
 
 LOCAL_CFLAGS := -D_ANDROID_
+LOCAL_CFLAGS += -fstack-protector-strong
+LOCAL_CFLAGS += -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2
 LOCAL_HEADER_LIBRARIES := libspf-headers
 LOCAL_C_INCLUDES := $(LOCAL_PATH)/api \
                     $(LOCAL_PATH)/inc
