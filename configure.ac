@@ -162,6 +162,12 @@ AC_ARG_WITH([ats_data_logging],
     [with_ats_data_logging=no])
 AM_CONDITIONAL([USES_ATS_DATA_LOGGING], [test "x${with_ats_data_logging}" = "xyes"])
 
+AC_ARG_WITH([mcs],
+    AS_HELP_STRING([Enable MCS support (default is no)]),
+    [with_mcs=$withval],
+    [with_mcs=no])
+AM_CONDITIONAL([MCS_ENABLED], [test "x${with_mcs}" = "xyes"])
+
 AC_CONFIG_FILES(
 Makefile
 spf/Makefile
