@@ -135,8 +135,23 @@ static void servreg_callback(ar_osal_servreg_t servreg_handle,
 			}
 			gsl_spf_ss_state_set(master_proc, ss_mask, GSL_SPF_SS_STATE_DN);
 			/* notify gsl_main */
-			_spf_cluster_ss_state[master_proc]->ssr_cb(GSL_SPF_SS_STATE_DN,
-								   ss_mask);
+			/*
+			 * ss state entry can be NULL here if GSL is concurrently
+			 * going through gsl_spf_ss_state_deinit() as part of an SSR
+			 * teardown, or if the DOWN notification races with cluster
+			 * initialization in gsl_spf_ss_state_init(). Guard against
+			 * NULL dereference (fault addr 0x10 = ssr_cb offset) instead
+			 * of crashing inside servreg_callback.
+			 */
+			if (_spf_cluster_ss_state[master_proc] != NULL &&
+			    _spf_cluster_ss_state[master_proc]->ssr_cb != NULL) {
+				_spf_cluster_ss_state[master_proc]->ssr_cb(GSL_SPF_SS_STATE_DN,
+									ss_mask);
+			} else {
+				GSL_INFO("ss state not initialized for master proc %d,"
+					" skip SSR DN callback, ss_mask 0x%x",
+					master_proc, ss_mask);
+			}
 		} else if (serv_ntfy_pld->service_state == AR_OSAL_SERVICE_STATE_UP) {
 			GSL_INFO("AR_OSAL_SERVICE_STATE_UP proc_id %d", proc_id);
 			if (gsl_mdf_utils_is_dynamic_pd(proc_id)) {
@@ -168,8 +183,15 @@ static void servreg_callback(ar_osal_servreg_t servreg_handle,
 			GSL_DBG("set ss state with ss_mask 0x%x", ss_mask);
 			 gsl_spf_ss_state_set(master_proc, ss_mask, GSL_SPF_SS_STATE_UP);
 			/* notify gsl_main */
-			_spf_cluster_ss_state[master_proc]->ssr_cb(GSL_SPF_SS_STATE_UP,
-								   ss_mask);
+			if (_spf_cluster_ss_state[master_proc] != NULL &&
+			    _spf_cluster_ss_state[master_proc]->ssr_cb != NULL) {
+				_spf_cluster_ss_state[master_proc]->ssr_cb(GSL_SPF_SS_STATE_UP,
+									ss_mask);
+			} else {
+				GSL_INFO("ss state not initialized for master proc %d,"
+					" skip SSR UP callback, ss_mask 0x%x",
+					master_proc, ss_mask);
+			}
 		}
 	}
 }
