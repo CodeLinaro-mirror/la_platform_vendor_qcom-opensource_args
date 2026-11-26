@@ -99,7 +99,7 @@ endif
 
 if USE_GLIB
 libar_osal_la_LIBADD += $(GLIB_LIBS)
-AM_CFLAGS += $(GLIB_CFLAGS) -include glib.h
+AM_CFLAGS += $(GLIB_CFLAGS) -D_GNU_SOURCE -include glib.h
 endif
 
 if USE_G_STR_FUNC

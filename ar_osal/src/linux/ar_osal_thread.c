@@ -8,8 +8,9 @@
  *  Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
  *  SPDX-License-Identifier: BSD-3-Clause
  */
-
+#ifndef _GNU_SOURCE
 #define _GNU_SOURCE
+#endif
 #define AR_OSAL_THREAD_LOG_TAG  "COTL"
 #include <stdlib.h>
 #include <errno.h>
