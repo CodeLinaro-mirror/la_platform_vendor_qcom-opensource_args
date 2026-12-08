@@ -1,3 +1,4 @@
+ifneq ($(TARGET_SDV_ENABLED), true)
 LOCAL_PATH := $(call my-dir)
 include $(CLEAR_VARS)
 
@@ -53,5 +54,8 @@ LOCAL_CFLAGS += -Wno-unused-label
 LOCAL_CFLAGS += -Wno-unused-local-typedef
 LOCAL_CFLAGS += -Wno-unused-parameter
 LOCAL_CFLAGS += -Wno-unused-variable
+LOCAL_CFLAGS += -fstack-protector-strong
+LOCAL_CFLAGS += -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2
 
 include $(BUILD_SHARED_LIBRARY)
+endif # TARGET_SDV_ENABLED
